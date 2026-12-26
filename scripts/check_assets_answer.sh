@@ -12,6 +12,7 @@ if [ -z "$ASSET_DIR" ]; then
 fi
 if [ -z "$MAX_SIZE_KB" ]; then
   MAX_SIZE_KB=20480
+
 fi
 
 REPORT="reports/asset_check_report.txt"
