@@ -44,14 +44,17 @@ bash scripts/check_assets.sh Assets_bad 1; echo "退出码=$?"   # 3 条错误�
 
 任务类型 **Pipeline script from SCM**：
 
-- Repository URL：<https://github.com/yulilililili/game-build-pipeline.git>
-- Script Path：Jenkinsfile
-- 触发：Poll SCM，日程表 H/2 * * * \*，约每 2 分钟检查一次 main 上的新提交
+Repository URL：<https://github.com/yulilililili/game-build-pipeline.git>
+
+Script Path：Jenkinsfile
+
+触发：Poll SCM，日程表 H/2 * * * \*，约每 2 分钟检查一次 main 上的新提交
 
 Jenkinsfile 分两个 stage：Checkout 打印当前提交（git log --oneline -1），Asset Check 调用检查脚本。post 区里：
 
-- always → archiveArtifacts 归档 reports/asset_check_report.txt，所以构建红了也有报告可看
-- success / failure → 各打印一行结果提示
+always → archiveArtifacts 归档 reports/asset_check_report.txt，所以构建红了也有报告可看
+
+success / failure → 各打印一行结果提示
 
 失败链路：exit 1 → bat 步骤失败 → 当前 stage 失败 → 后续 stage 跳过 → Finished: FAILURE。日志里带方括号的第一个 [ERROR] 是原因，末尾的 ERROR: script returned exit code 1 是结果。
 
