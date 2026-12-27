@@ -58,9 +58,9 @@ success / failure → 各打印一行结果提示
 
 失败链路：exit 1 → bat 步骤失败 → 当前 stage 失败 → 后续 stage 跳过 → Finished: FAILURE。日志里带方括号的第一个 [ERROR] 是原因，末尾的 ERROR: script returned exit code 1 是结果。
 
-构建机是 Windows，bat 步骤里通过绝对路径调用 Git for Windows 自带的 bash.exe 执行 .sh（见 Jenkinsfile 第 18 行）。换机器时需要替换这一行的解释器路径，其余路径均相对仓库根目录。
+构建机是 Windows，bat 步骤里通过绝对路径调用 Git for Windows 自带的 bash.exe 执行 .sh。换机器时需要替换这一行的解释器路径，其余路径均相对仓库根目录。
 
-## Unity 命令行出包（本地验证）
+## Unity 命令行出包
 
 尚未接入流水线，当前只在本机用命令行验证过出包：
 
@@ -72,7 +72,7 @@ success / failure → 各打印一行结果提示
 
 产物是 game.exe 加 game_Data/ 等一整个目录（场景、资源、程序集、运行时库），不是单个 exe。判定成功看 build.log 里的 Build Finished, Result: Success. 和退出码，不只看有没有 Error 字样。
 
-本机实测值（换机器需替换）：
+本机实测值：
 
 | 占位符          | 值                                               |
 | ------------ | ----------------------------------------------- |
@@ -80,4 +80,3 @@ success / failure → 各打印一行结果提示
 | PROJECT_PATH | E:/unity/unity r/My project                     |
 | OUTPUT_DIR   | E:/unity-builds                                 |
 
-注意产物不要放在项目的 Assets/ 下，否则会被 Unity 当成资源重新导入。
