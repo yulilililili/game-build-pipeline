@@ -9,7 +9,7 @@ CHANGED="$1/MARKER/change.txt"
 
 mkdir -p "E:/unity-builds/"
 if [ -f "$MARKER" ]; then
-  find "$PROJECT/Assets" "$PROJECT/ProjectSettings" "$PROJECT/Packages" -newer "$MARKER" > "$CHANGED"
+  "D:/Git/usr/bin/find.exe" "$PROJECT/Assets" "$PROJECT/ProjectSettings" "$PROJECT/Packages" -newer "$MARKER" > "$CHANGED"
   if [ ! -s "$CHANGED" ]; then
     echo "My project 无变化，跳过本次出包"
     exit 0
